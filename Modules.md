@@ -8,7 +8,7 @@
 
 ```rust
 #[async_trait::async_trait]
-pub trait Database: Send + Sync + CreateAsync + Debug {
+pub trait DatabaseModule: Send + Sync + CreateAsync + Debug {
     async fn create_user(&self, user: UserModel) -> Res<()>;
     async fn get_users(&self) -> Res<Vec<UserModel>>;
 }
@@ -20,7 +20,7 @@ pub trait Database: Send + Sync + CreateAsync + Debug {
 
 ```rust
 #[async_trait::async_trait]
-pub trait Ai: Send + Sync + Create + Debug {
+pub trait AiModule: Send + Sync + Create + Debug {
     async fn process(&self, weather: String) -> Res<String>;
 }
 ```
@@ -33,8 +33,8 @@ pub trait Ai: Send + Sync + Create + Debug {
 
 ```rust
 #[async_trait::async_trait]
-pub trait Weather: Send + Sync + Create + Debug {
-    async fn get_weather(&self) -> Result<WeatherModel, Box<dyn Error>>;
+pub trait WeatherModule: Send + Sync + Create + Debug {
+    async fn get_weather(&self) -> Res<WeatherModel>;
 }
 ```
 
@@ -48,7 +48,7 @@ pub trait Weather: Send + Sync + Create + Debug {
 pub type Handler = fn(UserModel) -> Pin<Box<dyn Future<Output = ()> + Send>>;
 
 #[async_trait::async_trait]
-pub trait Platform: Send + Sync + Create + Debug {
+pub trait PlatformModule: Send + Sync + Create + Debug {
     async fn run(self: Arc<Self>);
     async fn send_message(self: Arc<Self>, user: UserModel, msg: &str) -> Res<()>;
     async fn bind(self: Arc<Self>, cmd: &str, handler: Handler);
